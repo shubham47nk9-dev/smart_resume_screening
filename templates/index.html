@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+  <head>
+    <title>SmartHire - AI Resume Screening</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">SmartHire</div>
+
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Product</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Login</a></li>
+      </ul>
+
+      <a href="#analyze-section" class="btn-primary">Free Signup</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Resume Screening Using AI</h1>
+        <p>
+          Our AI resume screening system goes beyond keyword matching. It
+          analyzes resumes contextually and ranks candidates intelligently.
+        </p>
+
+        <a href="#analyze-section" class="btn-primary"> Start Screening </a>
+      </div>
+
+      <div class="hero-right">
+        <img src="static/images/screenshot2.jpg" alt="Dashboard Preview" />
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+<section class="about-section">
+
+    <div class="about-card">
+
+        <div class="about-left">
+            <img src="{{ url_for('static', filename='profile.jpeg') }}" alt="Profile Photo">
+        </div>
+
+        <div class="about-right">
+            <h2>About the Developer</h2>
+            <p>
+                Hi, I'm <strong>Shubham Sinha</strong>, a BCA final year student passionate about 
+                Artificial Intelligence and Machine Learning. 
+                I built SmartHire as an intelligent recruitment and career guidance platform 
+                combining NLP, analytics, and AI-based decision systems.
+            </p>
+
+            <p>
+                My focus areas include Python, Machine Learning, Data Analytics, 
+                and building real-world AI applications.
+            </p>
+
+            <a href="https://www.linkedin.com" target="_blank" class="btn-primary">
+                Connect on LinkedIn
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- ANALYSIS SECTION -->
+    <section class="analyze-section" id="analyze-section">
+      <div class="form-card">
+        <h2>Analyze & Rank Candidates</h2>
+
+        <form action="/analyze" method="POST" enctype="multipart/form-data">
+          <label>Job Description</label>
+          <textarea name="job_description" required></textarea>
+
+          <label>Upload Resumes (Multiple PDF)</label>
+          <input type="file" name="resumes" accept=".pdf" multiple required />
+
+          <button type="submit" class="btn-primary">Analyze Now</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+
+        <div class="footer-left">
+            <h3>SmartHire</h3>
+            <p>AI-powered resume screening & career analytics platform.</p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Connect</h4>
+            <a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+            <a href="https://www.naukri.com" target="_blank">Naukri</a>
+            <a href="https://www.indeed.com" target="_blank">Indeed</a>
+        </div>
+
+        <div class="footer-right">
+            <p>© 2026 SmartHire. All Rights Reserved.</p>
+        </div>
+
+    </div>
+</footer>
+
+  </body>
+</html>

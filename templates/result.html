@@ -1,0 +1,220 @@
+<!doctype html>
+<html>
+  <head>
+    <title>SmartHire Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">SmartHire</div>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="#">Product</a></li>
+        <li><a href="#">Pricing</a></li>
+      </ul>
+    </nav>
+
+    <!-- DASHBOARD SECTION -->
+    <section class="dashboard-section">
+      <h1>Resume Screening Dashboard</h1>
+
+      <!-- SUMMARY CARDS -->
+      <div class="summary-grid">
+        <div class="summary-card">
+          <h3>Total Resumes</h3>
+          <p>{{ total }}</p>
+        </div>
+
+        <div class="summary-card">
+          <h3>Shortlisted</h3>
+          <p>{{ shortlisted }}</p>
+        </div>
+
+        <div class="summary-card">
+          <h3>Top Match Score</h3>
+          <p>{{ top_score }}%</p>
+        </div>
+      </div>
+
+      <!-- CHARTS SECTION -->
+      <div class="charts-section">
+        <div class="chart-card">
+          <h3>Score Distribution</h3>
+          <img
+            src="{{ url_for('static', filename='score_chart.png') }}"
+            alt="Score Chart"
+          />
+        </div>
+
+        <div class="chart-card">
+          <h3>Skill Match Distribution</h3>
+          <img
+            src="{{ url_for('static', filename='skill_chart.png') }}"
+            alt="Skill Chart"
+          />
+        </div>
+
+        <div class="chart-card">
+          <h3>Hiring Decision Breakdown</h3>
+          <img
+            src="{{ url_for('static', filename='decision_chart.png') }}"
+            alt="Decision Chart"
+          />
+        </div>
+      </div>
+
+      <!-- RANKING TABLE -->
+      <div class="results-table">
+        <table>
+          <tr>
+            <th>Rank</th>
+            <th>Resume Name</th>
+            <th>Similarity Score</th>
+            <th>Skill Match %</th>
+            <th>Status</th>
+            <th>Report</th>
+          </tr>
+
+          {% for resume in results %}
+          <tr>
+            <td>{{ loop.index }}</td>
+
+            <td>{{ resume.name }}</td>
+
+            <td>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ resume.score }}%;">
+                  {{ resume.score }}%
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <div class="progress-bar">
+                <div
+                  class="progress-fill"
+                  style="width: {{ resume.skill_match_percent }}%;"
+                >
+                  {{ resume.skill_match_percent }}%
+                </div>
+              </div>
+            </td>
+
+            <td
+              class="{% if resume.decision == 'Strong Match' %}green{% else %}orange{% endif %}"
+            >
+              {{ resume.decision }}
+            </td>
+
+            <td>
+              <a href="/download/{{ loop.index0 }}" class="btn-small">
+                Download
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+
+      <!-- SKILL ANALYSIS DETAILS -->
+      <div class="skill-analysis-section">
+        <h2>Detailed Skill Analysis</h2>
+
+        {% for resume in results %}
+        <div class="skill-card">
+          <div class="skill-card">
+            <h3>{{ resume.name }}</h3>
+
+            <p class="feedback-text">{{ resume.feedback }}</p>
+
+            <p>
+              <strong>Matched Skills:</strong>
+              {% if resume.matched_skills %} {{ resume.matched_skills | join(',
+              ') }} {% else %} None identified {% endif %}
+            </p>
+
+            <p>
+              <strong>Recommended Skills to Improve:</strong>
+              {% if resume.job_recommendations %}
+
+              {% if resume.learning_plan %}
+<div class="learning-plan-section">
+    <h4>Personalized Learning Roadmap:</h4>
+
+    {% for item in resume.learning_plan %}
+        <div class="roadmap-card">
+            <strong>{{ item.skill | capitalize }}</strong>
+            <p>{{ item.roadmap }}</p>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="job-recommend-section">
+
+  <div class="job-portal-links">
+    <h4>Explore More Jobs:</h4>
+
+    <a href="https://www.linkedin.com/jobs/search/?keywords={{ resume.matched_skills | join('%20') }}" target="_blank" class="portal-btn">
+        Search on LinkedIn
+    </a>
+
+    <a href="https://www.naukri.com/{{ resume.matched_skills | join('-') }}-jobs" target="_blank" class="portal-btn">
+        Search on Naukri
+    </a>
+
+    <a href="https://www.indeed.com/jobs?q={{ resume.matched_skills | join('+') }}" target="_blank" class="portal-btn">
+        Search on Indeed
+    </a>
+</div>
+
+    <h4>Recommended Job Roles:</h4>
+    <ul>
+        {% for job in resume.job_recommendations %}
+        <li>
+            {{ job.job }} - {{ job.match_percent }}% Match
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% else %}
+<p><strong>Suggested Career Path:</strong> Explore foundational skill-building roles to strengthen your profile.</p>
+{% endif %}
+
+            </p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+
+        <div class="footer-left">
+            <h3>SmartHire</h3>
+            <p>AI-powered resume screening & career analytics platform.</p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Connect</h4>
+            <a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+            <a href="https://www.naukri.com" target="_blank">Naukri</a>
+            <a href="https://www.indeed.com" target="_blank">Indeed</a>
+        </div>
+
+        <div class="footer-right">
+            <p>© 2026 SmartHire. All Rights Reserved.</p>
+        </div>
+
+    </div>
+</footer>
+
+  </body>
+</html>
